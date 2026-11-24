@@ -1,1 +1,1 @@
-# hust-campus-maketplace
+# hust-campus-marketplace
