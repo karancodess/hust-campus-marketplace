@@ -1,0 +1,87 @@
+{
+  "postgresql_compiled_statements": 25,
+  "security": [
+    {
+      "name": "Anonymous listing creation",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "Invalid token",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "Wrong password",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "Unauthorized unlisting",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "Negative price",
+      "status": 422,
+      "expected": 422,
+      "passed": true
+    },
+    {
+      "name": "SQL-like search returns no records",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "Unsafe receipt URL accepted (expected rejection)",
+      "status": 422,
+      "expected": 422,
+      "passed": true
+    },
+    {
+      "name": "Known default signing key (expected rejection)",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    }
+  ],
+  "concurrency": [
+    {
+      "workers": 1,
+      "requests": 100,
+      "success": 100,
+      "median": 2.65,
+      "p95": 3.49,
+      "rps": 360.86
+    },
+    {
+      "workers": 5,
+      "requests": 100,
+      "success": 100,
+      "median": 20.11,
+      "p95": 43.25,
+      "rps": 215.29
+    },
+    {
+      "workers": 10,
+      "requests": 100,
+      "success": 100,
+      "median": 63.19,
+      "p95": 91.07,
+      "rps": 157.28
+    },
+    {
+      "workers": 20,
+      "requests": 100,
+      "success": 100,
+      "median": 127.76,
+      "p95": 174.38,
+      "rps": 153.11
+    }
+  ]
+}

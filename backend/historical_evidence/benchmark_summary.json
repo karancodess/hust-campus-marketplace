@@ -1,0 +1,69 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "results": [
+    {
+      "listings": 100,
+      "query": "Browse",
+      "median": 4.98,
+      "p95": 5.57,
+      "maximum": 5.89
+    },
+    {
+      "listings": 100,
+      "query": "Keyword",
+      "median": 3.68,
+      "p95": 4.65,
+      "maximum": 8.12
+    },
+    {
+      "listings": 100,
+      "query": "Combined filters",
+      "median": 3.43,
+      "p95": 3.91,
+      "maximum": 4.42
+    },
+    {
+      "listings": 500,
+      "query": "Browse",
+      "median": 5.5,
+      "p95": 7.28,
+      "maximum": 7.72
+    },
+    {
+      "listings": 500,
+      "query": "Keyword",
+      "median": 4.01,
+      "p95": 5.15,
+      "maximum": 5.36
+    },
+    {
+      "listings": 500,
+      "query": "Combined filters",
+      "median": 4.16,
+      "p95": 4.75,
+      "maximum": 5.55
+    },
+    {
+      "listings": 1000,
+      "query": "Browse",
+      "median": 5.33,
+      "p95": 6.98,
+      "maximum": 7.47
+    },
+    {
+      "listings": 1000,
+      "query": "Keyword",
+      "median": 3.9,
+      "p95": 5.05,
+      "maximum": 6.65
+    },
+    {
+      "listings": 1000,
+      "query": "Combined filters",
+      "median": 3.5,
+      "p95": 4.35,
+      "maximum": 4.78
+    }
+  ]
+}

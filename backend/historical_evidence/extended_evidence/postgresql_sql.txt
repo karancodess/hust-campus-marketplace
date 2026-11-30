@@ -1,0 +1,166 @@
+
+CREATE TABLE users (
+	id SERIAL NOT NULL, 
+	student_id VARCHAR(32) NOT NULL, 
+	display_name VARCHAR(80) NOT NULL, 
+	dorm VARCHAR(80) NOT NULL, 
+	password_hash VARCHAR(256) NOT NULL, 
+	balance_cents INTEGER NOT NULL, 
+	is_admin BOOLEAN NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id)
+)
+
+
+
+CREATE UNIQUE INDEX ix_users_student_id ON users (student_id)
+
+
+CREATE TABLE listings (
+	id SERIAL NOT NULL, 
+	seller_id INTEGER NOT NULL, 
+	mode VARCHAR(8) NOT NULL, 
+	title VARCHAR(120) NOT NULL, 
+	description TEXT NOT NULL, 
+	category VARCHAR(50) NOT NULL, 
+	condition VARCHAR(20) NOT NULL, 
+	dorm VARCHAR(80) NOT NULL, 
+	status VARCHAR(12) NOT NULL, 
+	price_cents INTEGER NOT NULL, 
+	deposit_cents INTEGER NOT NULL, 
+	rules TEXT NOT NULL, 
+	daily_start VARCHAR(5) NOT NULL, 
+	daily_end VARCHAR(5) NOT NULL, 
+	image_url VARCHAR(512), 
+	receipt_url VARCHAR(512), 
+	version INTEGER NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(seller_id) REFERENCES users (id)
+)
+
+
+
+CREATE INDEX ix_listings_created_at ON listings (created_at)
+
+CREATE INDEX ix_listings_status ON listings (status)
+
+CREATE INDEX ix_listings_seller_id ON listings (seller_id)
+
+CREATE INDEX ix_listings_catalog ON listings (status, mode, category, price_cents)
+
+CREATE INDEX ix_listings_mode ON listings (mode)
+
+
+CREATE TABLE wallet_ledger (
+	id SERIAL NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	amount_cents INTEGER NOT NULL, 
+	kind VARCHAR(24) NOT NULL, 
+	reference VARCHAR(80) NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id)
+)
+
+
+
+CREATE INDEX ix_wallet_ledger_user_id ON wallet_ledger (user_id)
+
+
+CREATE TABLE bids (
+	id SERIAL NOT NULL, 
+	listing_id INTEGER NOT NULL, 
+	bidder_id INTEGER NOT NULL, 
+	amount_cents INTEGER NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(listing_id) REFERENCES listings (id), 
+	FOREIGN KEY(bidder_id) REFERENCES users (id)
+)
+
+
+
+CREATE INDEX ix_bids_listing_id ON bids (listing_id)
+
+CREATE INDEX ix_bids_bidder_id ON bids (bidder_id)
+
+
+CREATE TABLE sales (
+	id SERIAL NOT NULL, 
+	listing_id INTEGER NOT NULL, 
+	buyer_id INTEGER NOT NULL, 
+	seller_id INTEGER NOT NULL, 
+	price_cents INTEGER NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (listing_id), 
+	FOREIGN KEY(listing_id) REFERENCES listings (id), 
+	FOREIGN KEY(buyer_id) REFERENCES users (id), 
+	FOREIGN KEY(seller_id) REFERENCES users (id)
+)
+
+
+
+
+CREATE TABLE rental_bookings (
+	id SERIAL NOT NULL, 
+	listing_id INTEGER NOT NULL, 
+	renter_id INTEGER NOT NULL, 
+	start_ts INTEGER NOT NULL, 
+	end_ts INTEGER NOT NULL, 
+	fee_cents INTEGER NOT NULL, 
+	deposit_cents INTEGER NOT NULL, 
+	status VARCHAR(20) NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	returned_at TIMESTAMP WITHOUT TIME ZONE, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(listing_id) REFERENCES listings (id), 
+	FOREIGN KEY(renter_id) REFERENCES users (id)
+)
+
+
+
+CREATE INDEX ix_booking_interval ON rental_bookings (listing_id, status, start_ts, end_ts)
+
+CREATE INDEX ix_rental_bookings_listing_id ON rental_bookings (listing_id)
+
+
+CREATE TABLE inquiries (
+	id SERIAL NOT NULL, 
+	listing_id INTEGER NOT NULL, 
+	sender_id INTEGER NOT NULL, 
+	buyer_id INTEGER NOT NULL, 
+	message TEXT NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(listing_id) REFERENCES listings (id), 
+	FOREIGN KEY(sender_id) REFERENCES users (id), 
+	FOREIGN KEY(buyer_id) REFERENCES users (id)
+)
+
+
+
+CREATE INDEX ix_inquiries_listing_id ON inquiries (listing_id)
+
+
+CREATE TABLE rental_checkins (
+	id SERIAL NOT NULL, 
+	booking_id INTEGER NOT NULL, 
+	author_id INTEGER NOT NULL, 
+	note TEXT NOT NULL, 
+	created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(booking_id) REFERENCES rental_bookings (id), 
+	FOREIGN KEY(author_id) REFERENCES users (id)
+)
+
+
+
+CREATE INDEX ix_rental_checkins_booking_id ON rental_checkins (booking_id)
+
+UPDATE listings SET version=(listings.version + %(version_1)s) WHERE listings.id = %(id_1)s AND listings.status = %(status_1)s
+
+SELECT rental_bookings.id 
+FROM rental_bookings 
+WHERE rental_bookings.start_ts < %(start_ts_1)s AND rental_bookings.end_ts > %(end_ts_1)s

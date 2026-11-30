@@ -1,0 +1,36 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+app/main.py:23
+  /tmp/husttest/HUST_Maimai_Zuyong_Final/backend/app/main.py:23: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+../../../../opt/pyvenv/lib/python3.13/site-packages/fastapi/applications.py:4579
+  /opt/pyvenv/lib/python3.13/site-packages/fastapi/applications.py:4579: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/__init__.py       0      0   100%
+app/auth.py          43      6    86%
+app/db.py            24      4    83%
+app/main.py         180     10    94%
+app/models.py        89      0   100%
+app/schemas.py       71      3    96%
+app/services.py     129      8    94%
+-------------------------------------
+TOTAL               536     31    94%
+21 passed, 2 warnings in 4.32s

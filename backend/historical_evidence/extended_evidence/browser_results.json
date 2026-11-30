@@ -1,0 +1,20 @@
+[
+  {
+    "width": 1280,
+    "task": "Browser navigation",
+    "passed": false,
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://localhost:8765/\nCall log:\n  - navigating to \"http://localhost:8765/\", waiting until \"load\"\n"
+  },
+  {
+    "width": 390,
+    "task": "Browser navigation",
+    "passed": false,
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://localhost:8765/\nCall log:\n  - navigating to \"http://localhost:8765/\", waiting until \"load\"\n"
+  },
+  {
+    "width": 375,
+    "task": "Browser navigation",
+    "passed": false,
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://localhost:8765/\nCall log:\n  - navigating to \"http://localhost:8765/\", waiting until \"load\"\n"
+  }
+]
